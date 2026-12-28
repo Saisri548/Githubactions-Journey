@@ -1,0 +1,22 @@
+name: Nodejs Application 
+on:
+ push:
+  branches:
+   - main 
+ workflow_dispatch:
+jobs:
+  test:
+     name: Running the Application
+     runs-on: ubuntu-latest  
+     steps:
+      - name: checkout the code
+        uses: actions/checkout@v4
+      - name: checkout nodejs version
+        uses: actions/setup-node@v7
+        with:
+          node-version: '18.x'
+      - name: Installation of Dependencies
+        run: npm ci
+      - name: Testing of Application
+        run: npm  test
+
